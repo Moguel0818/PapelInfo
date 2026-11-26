@@ -1,0 +1,345 @@
+/* ===================================================================
+   Música no Papel: estilos da tela, das etiquetas e da impressão.
+   Tudo o que vai para o papel é medido em mm.
+   =================================================================== */
+
+@font-face { font-family: "Archivo"; src: url("fontes/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fontes/courier-prime-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fontes/courier-prime-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("fontes/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("fontes/oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url("fontes/permanent-marker-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fontes/eb-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fontes/eb-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fontes/eb-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --bg: #161615; --bg2: #1e1e1c; --bg3: #272724; --line: #34342f; --line2: #4a4a43;
+  --ink: #ecebe5; --ink2: #b4b2a8; --ink3: #85837a;
+  --acc: #e0574a; --ok: #1f9d6b; --focus: #f2c14e;
+  --r: 10px;
+  --ui: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Courier Prime", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--ui); }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--mono); font-size: .92em; background: var(--bg3); padding: 0 .3em; border-radius: 4px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h2 { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+.muted { color: var(--ink3); }
+.small { font-size: 13px; }
+.row { display: flex; align-items: center; flex-wrap: wrap; }
+.gap { gap: 8px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- botões e campos ---------- */
+button { cursor: pointer; border: 1px solid var(--line2); background: var(--bg3); border-radius: 8px; padding: 9px 14px; min-height: 40px; font-weight: 600; }
+button:hover { border-color: var(--ink3); }
+button.small { padding: 6px 11px; min-height: 34px; font-size: 14px; }
+button.ghost { background: transparent; }
+button.primary { background: var(--ok); border-color: var(--ok); color: #fff; padding: 10px 20px; }
+button.primary:hover { filter: brightness(1.08); }
+button.primary:disabled { opacity: .45; cursor: not-allowed; }
+button.link { border: 0; background: none; min-height: 0; padding: 2px 4px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+button.danger { color: #ff8f84; }
+.fld { display: grid; gap: 4px; min-width: 0; }
+.fld > span { font-size: 12.5px; color: var(--ink2); font-weight: 600; letter-spacing: .02em; }
+.fld small { color: var(--ink3); font-size: 12px; }
+input:not([type=checkbox]):not([type=radio]):not([type=color]), select, textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 10px; min-height: 38px;
+}
+textarea { resize: vertical; min-height: 120px; font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+input:focus, select:focus, textarea:focus { border-color: var(--ink2); outline: none; }
+.chk { display: flex; align-items: center; gap: 8px; min-height: 34px; cursor: pointer; font-size: 14px; }
+.chk input { width: 17px; height: 17px; accent-color: var(--ok); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+/* ---------- topo ---------- */
+.top { display: flex; align-items: center; gap: 22px; padding: 12px 22px; border-bottom: 1px solid var(--line); background: var(--bg2); position: sticky; top: 0; z-index: 20; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: 19px; font-weight: 800; font-stretch: 90%; letter-spacing: .01em; }
+.brand p { margin: 0; font-size: 12.5px; color: var(--ink3); }
+.logo { width: 38px; height: 26px; border-radius: 3px; background: #e8e2d4; position: relative; flex: none; }
+.logo::before { content: ""; position: absolute; left: 8px; right: 8px; top: 4px; height: 9px; background: var(--acc); }
+.logo::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 5px; background: radial-gradient(circle at 5px 50%, #222 3px, transparent 3.5px), radial-gradient(circle at calc(100% - 5px) 50%, #222 3px, transparent 3.5px); }
+.tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--line); }
+.tabs button { border: 0; background: none; min-height: 36px; padding: 6px 16px; color: var(--ink2); }
+.tabs button[aria-selected=true] { background: var(--bg3); color: var(--ink); box-shadow: inset 0 -2px 0 var(--acc); }
+.top > .ghost { margin-left: auto; }
+
+/* ---------- etiquetas VHS: três colunas ---------- */
+.pane { padding: 18px 22px 40px; }
+#pane-vhs { display: grid; gap: 18px; grid-template-columns: 270px minmax(330px, 400px) minmax(0, 1fr); grid-template-areas: "fitas editor previa" "folhas folhas folhas"; align-items: start; }
+.fitas { grid-area: fitas; } .editor { grid-area: editor; } .previa { grid-area: previa; } .folhas { grid-area: folhas; }
+.col { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0; }
+.col-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.fitas, .editor { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+@media (max-width: 1180px) {
+  #pane-vhs { grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: "fitas editor" "previa previa" "folhas folhas"; }
+}
+@media (max-width: 760px) {
+  .pane { padding: 12px; }
+  #pane-vhs { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fitas" "editor" "previa" "folhas"; }
+  .fitas, .editor { position: static; max-height: none; }
+  .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+  .top { gap: 10px; padding: 10px 12px; position: static; }
+  .top > .ghost { margin-left: 0; }
+  .tabs button { padding: 6px 12px; }
+}
+
+.drop { display: grid; gap: 4px; padding: 14px; border: 1.5px dashed var(--line2); border-radius: var(--r); cursor: pointer; margin-bottom: 10px; font-size: 13px; color: var(--ink2); }
+.drop strong { color: var(--ink); font-size: 14.5px; }
+.drop.over { border-color: var(--ok); background: rgba(31,157,107,.08); }
+.drop code { font-size: 11.5px; }
+.selbar { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink3); margin: 12px 0 4px; }
+.lista { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.lista li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 8px; border: 1px solid transparent; }
+.lista li.on { background: var(--bg3); border-color: var(--line2); }
+.lista li .pick { text-align: left; border: 0; background: none; padding: 2px 0; min-height: 0; display: grid; font-weight: 500; }
+.lista li .pick b { font-family: var(--mono); font-size: 13.5px; }
+.lista li .pick span { color: var(--ink2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lista li input { width: 17px; height: 17px; accent-color: var(--ok); }
+.lista li .x { border: 0; background: none; min-height: 30px; padding: 2px 8px; color: var(--ink3); font-size: 18px; line-height: 1; }
+.lista li .x:hover { color: #ff8f84; }
+.lista .vazio { display: block; color: var(--ink3); font-size: 13px; padding: 6px 2px; }
+
+/* editor */
+.editor h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink3); margin: 18px 0 8px; font-weight: 700; }
+.editor h3:first-of-type { margin-top: 4px; }
+.editor > .fld, .editor > .grid2, .editor > .grid3, .editor > .grid4 { margin-top: 10px; }
+.editor > h3 + * { margin-top: 0; }
+.editor textarea#e-conteudo { min-height: 190px; font-size: 13.5px; }
+.origem { font-size: 12.5px; color: var(--ink3); margin: 0 0 4px; }
+.temas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tema { display: grid; gap: 6px; padding: 8px; border-radius: 9px; border: 1px solid var(--line2); background: var(--bg); text-align: left; font-weight: 600; font-size: 13px; min-height: 0; }
+.tema[aria-pressed=true] { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+.tema .mini { height: 34px; border-radius: 3px; overflow: hidden; }
+.cores { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.cor { width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--line2); }
+.cor[aria-pressed=true] { box-shadow: 0 0 0 2px var(--ink); }
+.cores input[type=color] { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
+.copias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.copias .fld input { text-align: center; }
+.opts { display: grid; gap: 0; }
+.vazio-editor { color: var(--ink2); font-size: 14px; }
+.vazio-editor ol { padding-left: 20px; }
+.vazio-editor li { margin: 6px 0; }
+
+/* prévia */
+.seg { display: flex; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; min-height: 32px; padding: 4px 12px; background: none; color: var(--ink2); font-size: 13.5px; }
+.seg button[aria-pressed=true] { background: var(--bg3); color: var(--ink); }
+.pv { display: grid; gap: 22px; }
+.pv figure { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.pv figcaption { font-size: 12.5px; color: var(--ink3); }
+.pv figcaption b { color: var(--ink2); font-weight: 600; }
+.scaled { position: relative; flex: none; }
+.scaled > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.pv .dica { font-size: 13px; color: var(--ink2); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.pv .dica b { color: var(--ink); }
+
+/* desenho da fita (aproximado, em mm) */
+.cassete { width: 187mm; height: 103mm; position: relative; border-radius: 2.5mm; background:
+  repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 .6mm, transparent .6mm 1.4mm), #1b1b1b; box-shadow: inset 0 0 0 .5mm #2c2c2c; }
+.cassete .janela { position: absolute; top: 25mm; width: 36mm; height: 34mm; border-radius: 3mm; background: radial-gradient(circle at 50% 50%, #c9c9c9 0 4mm, #6d6d6d 4.2mm 5mm, #111 5.2mm 9mm, #2a2622 9.2mm 15mm, #0b0b0b 15.2mm); box-shadow: inset 0 0 0 .6mm #3a3a3a; }
+.cassete .janela.e { left: 11mm; } .cassete .janela.d { right: 11mm; }
+.cassete .rebaixo { position: absolute; background: #141414; box-shadow: inset 0 0 0 .3mm #333; }
+.cassete .porta { position: absolute; left: 0; right: 0; top: 0; height: 9mm; border-bottom: .5mm solid #101010; background: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 .5mm, transparent .5mm 1.2mm), #222; border-radius: 2.5mm 2.5mm 0 0; }
+.lombada-fita { width: 187mm; height: 25mm; position: relative; border-radius: 1.5mm; background: repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 .5mm, transparent .5mm 1.3mm), #1b1b1b; box-shadow: inset 0 0 0 .5mm #2c2c2c; }
+.lombada-fita .lingueta { position: absolute; left: 9mm; top: 7mm; width: 9mm; height: 11mm; background: #111; box-shadow: inset 0 0 0 .3mm #333; }
+.cassete .lbl, .lombada-fita .lbl { position: absolute; }
+
+/* folhas */
+.folhas { padding: 16px; }
+.folhas-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.folhas-head p { margin: 4px 0 0; font-size: 13px; }
+.sheets { display: flex; flex-wrap: wrap; gap: 22px; }
+.sheet-wrap { position: relative; box-shadow: 0 6px 24px rgba(0,0,0,.45); background: #fff; }
+.sheet-wrap > .sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.sheet-n { position: absolute; left: 0; top: 100%; margin-top: 6px; font-size: 12px; color: var(--ink3); }
+.sheets .nada { color: var(--ink3); font-size: 14px; padding: 30px 0; }
+
+/* ===================================================================
+   PAPEL (mm)
+   =================================================================== */
+.sheet { width: 210mm; height: 297mm; background: #fff; position: relative; overflow: hidden; color: #111; }
+.sheet.land { width: 297mm; height: 210mm; }
+.sheet .marcas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sheet > .lbl { position: absolute; }
+.sheet, .sheet *, .cassete, .cassete *, .lombada-fita, .lombada-fita *, .lbl, .lbl * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- etiqueta: caixa de sangria (.lbl) e caixa de corte (.in) ---------- */
+.lbl { --ac: #1d1d1b; --pap: #fff; --tx: #141414; --tx2: #4b4b46; --linha: #1d1d1b;
+  background: var(--pap); color: var(--tx); font-family: "Archivo", sans-serif; line-height: 1.12; overflow: hidden; }
+.lbl .in { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.lbl .corte { position: absolute; border: .12mm dashed #9a9a9a; pointer-events: none; z-index: 5; }
+.lbl .code { font-family: "Courier Prime", monospace; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.lbl .tc { font-family: "Courier Prime", monospace; font-weight: 700; color: var(--ac); margin-right: .45em; white-space: nowrap; }
+.lbl svg.bc { display: block; }
+.lbl .acervo { font-size: 4.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--tx2); white-space: nowrap; overflow: hidden; }
+.lbl .nota { font-weight: 800; color: var(--ac); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+
+/* face */
+.face .in { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 2.2mm 2.6mm 2mm; gap: .9mm; }
+.face .topo { display: flex; align-items: center; justify-content: space-between; gap: 2mm; border-bottom: .3mm solid var(--linha); padding-bottom: .9mm; min-width: 0; }
+.face .topo .code { font-size: 9pt; background: var(--ac); color: var(--pap); padding: .25mm 1.2mm; border-radius: .4mm; }
+.face .topo .meta { font-size: 6.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tx2); white-space: nowrap; overflow: hidden; text-align: right; min-width: 0; }
+.face .titulo { font-weight: 800; font-stretch: 85%; font-size: 13pt; line-height: 1.02; max-height: 11.5mm; overflow: hidden; overflow-wrap: anywhere; }
+.face .sub { display: block; font-weight: 500; font-size: .62em; line-height: 1.1; color: var(--tx2); margin-top: .5mm; font-stretch: 90%; }
+.face .conteudo { list-style: none; margin: 0; padding: 0; font-size: 6.6pt; line-height: 1.22; overflow: hidden; min-height: 0; font-stretch: 88%; }
+.face .conteudo li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.face .conteudo li.mais { color: var(--tx2); font-style: italic; }
+.face .pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 2mm; min-width: 0; }
+.face .pe .info { display: grid; gap: .3mm; min-width: 0; }
+.face .pe .tec { font-size: 5.6pt; font-weight: 600; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .03em; }
+.face .pe .nota { font-size: 6pt; }
+.face .pe svg.bc { height: 5mm; flex: none; }
+
+/* lombada */
+.lombada .in { display: flex; align-items: stretch; gap: 2mm; padding: 0 2mm 0 0; }
+.lombada .code { display: flex; align-items: center; justify-content: center; background: var(--ac); color: var(--pap); font-size: 10pt; padding: 0 2.4mm; flex: none; }
+.lombada .meio { display: flex; flex-direction: column; justify-content: center; min-width: 0; flex: 1; gap: .3mm; }
+.lombada .titulo { font-weight: 800; font-stretch: 80%; font-size: 15pt; line-height: 1.05; white-space: nowrap; overflow: hidden; }
+.lombada .sub { font-size: 6.4pt; font-weight: 600; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .02em; }
+.lombada .lado { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; flex: none; max-width: 34mm; gap: .4mm; }
+.lombada .lado .data { font-size: 8.5pt; font-weight: 800; white-space: nowrap; }
+.lombada .lado .meta { font-size: 5.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tx2); white-space: nowrap; }
+.lombada .lado .nota { font-size: 5.8pt; }
+.lombada svg.bc { height: 9mm; align-self: center; flex: none; background: #fff; padding: .5mm 0; }
+
+/* tombo */
+.tombo .in { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1mm 2mm; gap: .5mm; }
+.tombo .acervo { font-size: 4.6pt; }
+.tombo .code { font-size: 10pt; line-height: 1.05; max-width: 100%; overflow: hidden; text-align: center; }
+.tombo svg.bc { height: 5.2mm; }
+
+/* cartão de conteúdo */
+.cartao .in { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6mm 6mm 5mm; gap: 2.4mm; }
+.cartao .cab { border-bottom: .4mm solid var(--linha); padding-bottom: 2.4mm; display: grid; gap: 1.4mm; }
+.cartao .cab .l1 { display: flex; justify-content: space-between; align-items: center; gap: 3mm; }
+.cartao .cab .code { font-size: 11pt; background: var(--ac); color: var(--pap); padding: .4mm 1.6mm; border-radius: .5mm; }
+.cartao .cab .meta { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tx2); text-align: right; }
+.cartao .titulo { font-weight: 800; font-stretch: 85%; font-size: 17pt; line-height: 1.05; overflow-wrap: anywhere; }
+.cartao .sub { display: block; font-size: .6em; font-weight: 500; color: var(--tx2); margin-top: .8mm; }
+.cartao .tec { font-size: 7.4pt; color: var(--tx2); font-weight: 600; }
+.cartao .rot { font-size: 6.4pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--tx2); }
+.cartao .conteudo { list-style: none; margin: 0; padding: 0; font-size: 8.4pt; line-height: 1.25; overflow: hidden; min-height: 0; }
+.cartao .conteudo li { padding: .7mm 0; border-bottom: .12mm solid rgba(0,0,0,.14); break-inside: avoid; }
+.cartao .conteudo li .det { display: block; color: var(--tx2); font-size: .86em; padding-left: 0; margin-top: .3mm; }
+.cartao .conteudo li.mais { color: var(--tx2); font-style: italic; border: 0; }
+.cartao .pe { border-top: .3mm solid var(--linha); padding-top: 2mm; font-size: 6.6pt; color: var(--tx2); display: grid; gap: .8mm; white-space: pre-line; }
+.cartao .pe .linha { display: flex; justify-content: space-between; align-items: flex-end; gap: 3mm; }
+.cartao .pe svg.bc { height: 6mm; }
+.cartao .pe .nota { font-size: 7.4pt; }
+
+/* ---------- temas ---------- */
+/* Arquivo: sóbrio, legível, igual em toda a coleção */
+.t-arquivo { --pap: #fff; }
+
+/* Anos 90: papel creme e faixas coloridas */
+.t-anos90 { --pap: #f4ecd9; --tx: #1e1a14; --tx2: #5d5446; --linha: #1e1a14; }
+.t-anos90 .in::after { content: ""; position: absolute; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(115deg, var(--ac) 0 2.2mm, #e7b23c 2.2mm 3.6mm, #2c6fb3 3.6mm 4.8mm, transparent 4.8mm 6.2mm); }
+.t-anos90.face .in::after { right: -2mm; top: -2mm; width: 15mm; height: 8.5mm; transform: skewX(-20deg); }
+.t-anos90.face .topo { padding-right: 12mm; border-bottom-width: .5mm; }
+.t-anos90.face .topo .meta { position: relative; z-index: 1; }
+.t-anos90 .titulo { font-family: "Oswald", "Archivo", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-stretch: normal; }
+.t-anos90.face .titulo { font-style: normal; transform: skewX(-6deg); transform-origin: 0 100%; }
+.t-anos90 .code { border-radius: 2mm !important; }
+.t-anos90.lombada .in::after { right: 0; top: 0; bottom: 0; width: 5mm; }
+.t-anos90.lombada .in { padding-right: 7mm; }
+.t-anos90.lombada .code { border-radius: 0 !important; }
+.t-anos90.cartao .in::after { left: 0; right: 0; top: 0; height: 3.4mm; }
+
+/* Caneta: etiqueta pautada escrita à mão */
+.t-caneta { --pap: #fffef8; --tx: #1c2240; --tx2: #4f5677; --linha: #c9473d; }
+.t-caneta.face .in, .t-caneta.cartao .in { background-image: repeating-linear-gradient(180deg, transparent 0 3.9mm, rgba(70,110,190,.28) 3.9mm 4.05mm); background-position: 0 1.6mm; }
+.t-caneta .titulo { font-family: "Permanent Marker", "Archivo", cursive; font-weight: 400; font-stretch: normal; color: var(--ac); letter-spacing: .01em; line-height: 1.08; }
+.t-caneta .code { font-family: "Permanent Marker", cursive !important; font-weight: 400 !important; background: none !important; color: var(--tx) !important; padding: 0 !important; letter-spacing: .03em; }
+.t-caneta.face .topo .code { font-size: 9.5pt; }
+.t-caneta.lombada .code { border-right: .4mm solid var(--linha); font-size: 11pt; padding: 0 2.4mm !important; }
+.t-caneta .sub { font-family: "Courier Prime", monospace; }
+.t-caneta .tc { color: var(--tx); }
+
+/* TV: fundo preto com o "REC" (gasta mais tinta) */
+.t-tv { --pap: #121212; --tx: #f5f3ec; --tx2: #b8b5aa; --linha: #f5f3ec; }
+.t-tv .in { background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 .35mm, transparent .35mm .7mm); }
+.t-tv.face .code, .t-tv.lombada .code, .t-tv.cartao .code { background: #f5f3ec !important; color: #121212 !important; }
+.t-tv.tombo .rec { display: none; }
+.t-tv .rec { position: absolute; z-index: 2; font: 700 6pt "Courier Prime", monospace; color: #f5f3ec; display: flex; align-items: center; gap: .9mm; letter-spacing: .08em; }
+.t-tv .rec::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: #e3342f; }
+.t-tv.face .rec { right: 2.6mm; top: 2.6mm; }
+.t-tv.face .topo { padding-right: 10mm; }
+.t-tv.lombada .rec { right: 2mm; top: 1.2mm; font-size: 5pt; }
+.t-tv.cartao .rec { right: 6mm; top: 2mm; }
+.t-tv .titulo { font-family: "Oswald", "Archivo", sans-serif; font-weight: 500; text-transform: uppercase; font-stretch: normal; letter-spacing: .02em; }
+.t-tv svg.bc { background: #fff; padding: .4mm .6mm; box-sizing: content-box; }
+.t-tv .tc { color: #f2c14e; }
+.t-tv.cartao .conteudo li { border-color: rgba(255,255,255,.16); }
+
+/* ===================================================================
+   ENCARTE DE VINIL (mm)
+   =================================================================== */
+#pane-lp { display: grid; gap: 18px; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); align-items: start; }
+.lp-editor { display: grid; gap: 12px; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+.lp-editor p { margin: 0; font-size: 13.5px; }
+#lp-texto { min-height: 300px; }
+@media (max-width: 900px) { #pane-lp { grid-template-columns: minmax(0, 1fr); } .lp-editor { position: static; max-height: none; } }
+
+.enc { --pap: #fff; --tx: #1a1a1a; --tx2: #6a665c; --ac: #8c2f25; font-family: "EB Garamond", Georgia, serif; background: var(--pap); color: var(--tx); padding: 12mm 13mm 11mm; display: flex; flex-direction: column; gap: 4mm; }
+.enc.creme { --pap: #f6efdf; }
+.enc.f-sans { font-family: "Archivo", sans-serif; }
+.enc.f-mono { font-family: "Courier Prime", monospace; }
+.enc .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; border-bottom: .35mm solid var(--tx); padding-bottom: 2.4mm; flex: none; }
+.enc .lado { font: 700 21pt/1 "Oswald", "Archivo", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.enc .lado small { font-size: .5em; letter-spacing: .1em; color: var(--tx2); margin-left: 2mm; font-weight: 500; }
+.enc .disco { font: 500 8.5pt/1.25 "Archivo", sans-serif; text-align: right; letter-spacing: .1em; text-transform: uppercase; color: var(--tx2); }
+.enc .disco b { color: var(--tx); font-weight: 800; }
+.enc .area { flex: 1; min-height: 0; column-fill: auto; column-gap: 8mm; column-rule: .15mm solid rgba(0,0,0,.18); overflow: hidden; font-size: 10pt; line-height: 1.28; }
+.enc .musica { margin: 0 0 .9em; }
+.enc .nome { font-weight: 600; font-size: 1.08em; letter-spacing: .05em; text-transform: uppercase; color: var(--ac); break-after: avoid; margin-bottom: .1em; }
+.enc .nome .n { font-family: "Courier Prime", monospace; font-weight: 700; color: var(--tx2); margin-right: .5em; font-size: .86em; letter-spacing: 0; }
+.enc .cred { font-style: italic; font-size: .82em; color: var(--tx2); margin-bottom: .35em; break-after: avoid; }
+.enc.f-mono .cred, .enc.f-sans .cred { font-style: normal; }
+.enc .estrofe { margin: 0 0 .62em; break-inside: avoid; white-space: pre-wrap; }
+.enc .estrofe-1 { break-inside: avoid; }
+.enc .estrofe-1 > .estrofe:last-child { margin-bottom: .62em; }
+.enc .rod { flex: none; font: 500 6.5pt "Archivo", sans-serif; color: var(--tx2); letter-spacing: .1em; text-transform: uppercase; display: flex; justify-content: space-between; }
+
+/* ---------- avisos e diálogo ---------- */
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #f2efe6; color: #151515; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.5); z-index: 60; max-width: min(92vw, 560px); }
+.dlg { border: 1px solid var(--line2); background: var(--bg2); color: var(--ink); border-radius: 14px; padding: 0; width: min(94vw, 640px); max-height: 90vh; }
+.dlg::backdrop { background: rgba(0,0,0,.6); }
+.dlg .dlg-in { padding: 22px 24px; display: grid; gap: 12px; }
+.dlg h2 { font-size: 19px; }
+.dlg p, .dlg li { font-size: 14.5px; color: var(--ink2); margin: 0; }
+.dlg ol, .dlg ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.dlg b { color: var(--ink); }
+.dlg .acoes { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.dlg .preset { display: grid; gap: 6px; }
+.dlg .preset button { text-align: left; font-weight: 500; }
+.dlg .preset button[aria-pressed=true] { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+.dlg .medidas { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: center; }
+.dlg .medidas input { text-align: center; }
+.dlg .medidas .h { font-size: 12px; color: var(--ink3); font-weight: 700; text-align: center; }
+.dlg .aviso { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; }
+
+/* ===================================================================
+   IMPRESSÃO: só as folhas, em tamanho real
+   =================================================================== */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .top, .col, .folhas-head, .toast, .dlg, .sheet-n { display: none !important; }
+  .pane, .folhas, .lp-previa { display: block !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
+  body[data-tab=vhs] #pane-lp, body[data-tab=lp] #pane-vhs { display: none !important; }
+  body[data-tab=lp] .lp-previa { display: block !important; }
+  .sheets { display: block !important; }
+  .sheet-wrap { width: auto !important; height: auto !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+  .sheet-wrap:last-child { break-after: auto; page-break-after: auto; }
+  .sheet-wrap > .sheet { position: relative !important; transform: none !important; }
+}

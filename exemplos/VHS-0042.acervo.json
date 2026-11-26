@@ -1,0 +1,82 @@
+{
+ "app": "acervo-vhs-ficha",
+ "versao": 1,
+ "codigo": "VHS-0042",
+ "titulo": "Festa junina da escola",
+ "tipo": "mista",
+ "formato": "VHS",
+ "sistema": "PAL-M",
+ "velocidade": "EP/SLP",
+ "duracao": 21540,
+ "gravacao": {
+  "texto": "jun/1996"
+ },
+ "acesso": "familia",
+ "acessoNome": "Família",
+ "digitalizacao": {
+  "status": "Concluído",
+  "data": "2026-11-20",
+  "videocassete": "Samsung SV-300W"
+ },
+ "arquivos": [
+  {
+   "nome": "VHS-0042 Festa junina.mkv",
+   "papel": "matriz",
+   "sha256": "9f2c1e7a55b04d1f8a3e6c2b7d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f80912"
+  }
+ ],
+ "trechos": [
+  {
+   "inicio": 0,
+   "tipo": "caseira",
+   "titulo": "Quadrilha da 3ª série",
+   "pessoas": "Turma da tia Rosa",
+   "local": "Pátio da escola"
+  },
+  {
+   "inicio": 1312,
+   "tipo": "caseira",
+   "titulo": "Barraca de pescaria",
+   "pessoas": "Pai, Bruno"
+  },
+  {
+   "inicio": 2405,
+   "tipo": "caseira",
+   "titulo": "Casamento caipira"
+  },
+  {
+   "inicio": 3620,
+   "tipo": "tv",
+   "titulo": "Jornal local (cobertura do São João)",
+   "canal": "TV local"
+  },
+  {
+   "inicio": 4890,
+   "tipo": "clipe",
+   "artista": "Banda Exemplo",
+   "musica": "Forró do Arquivo",
+   "ano": "1996",
+   "canal": "TV local"
+  },
+  {
+   "inicio": 5102,
+   "tipo": "tv",
+   "titulo": "Comerciais da época",
+   "canal": "TV local"
+  },
+  {
+   "inicio": 5466,
+   "tipo": "caseira",
+   "titulo": "Fogueira em casa",
+   "pessoas": "Família toda",
+   "data": "1996-06-23"
+  },
+  {
+   "inicio": 7210,
+   "tipo": "tv",
+   "titulo": "Desenho da manhã (gravado por cima)",
+   "canal": "TV aberta"
+  }
+ ],
+ "gerado": "2026-11-20T12:00:00"
+}

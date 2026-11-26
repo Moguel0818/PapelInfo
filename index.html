@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música no Papel: etiquetas de fita VHS e encartes de vinil</title>
+<meta name="description" content="Gerador de etiquetas para fitas VHS (face, lombada, tombo e cartão de conteúdo) e de encartes de letras para vinil, para imprimir em A4 nas medidas exatas.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='18' rx='2' fill='%23e8e2d4'/%3E%3Crect x='8' y='11' width='16' height='7' fill='%23c8372d'/%3E%3Ccircle cx='9' cy='21' r='2' fill='%23222'/%3E%3Ccircle cx='23' cy='21' r='2' fill='%23222'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<style id="page-size">@page { size: A4 portrait; margin: 0; }</style>
+</head>
+<body data-tab="vhs">
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Música no Papel</h1>
+      <p>etiquetas e encartes para imprimir</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Ferramentas">
+    <button role="tab" id="tab-vhs" aria-selected="true" aria-controls="pane-vhs">Etiquetas VHS</button>
+    <button role="tab" id="tab-lp" aria-selected="false" aria-controls="pane-lp">Encarte de vinil</button>
+  </nav>
+  <button class="ghost" id="btn-ajuda" type="button">Como usar</button>
+</header>
+
+<!-- ======================= ETIQUETAS VHS ======================= -->
+<main id="pane-vhs" class="pane" role="tabpanel" aria-labelledby="tab-vhs">
+  <aside class="col fitas" aria-label="Fitas">
+    <div class="col-head">
+      <h2>Fitas</h2>
+      <span class="muted" id="fitas-conta"></span>
+    </div>
+    <label class="drop" id="drop" tabindex="0">
+      <input type="file" id="importar" accept=".json,application/json" multiple hidden>
+      <strong>Importar do Acervo ou do .bat</strong>
+      <span>Solte aqui ou toque para escolher: <code>VHS-0007.acervo.json</code>, <code>.vhs.json</code>, o <code>.json</code> do pacote ou um backup do Acervo</span>
+    </label>
+    <div class="row gap">
+      <button type="button" id="nova-fita" class="small">+ Fita em branco</button>
+      <button type="button" id="exemplo" class="small ghost">Ver exemplo</button>
+    </div>
+    <div class="selbar" id="selbar" hidden>
+      <span>Imprimir:</span>
+      <button type="button" class="link" id="sel-todas">todas</button>
+      <button type="button" class="link" id="sel-nenhuma">nenhuma</button>
+    </div>
+    <ul class="lista" id="lista"></ul>
+  </aside>
+
+  <section class="col editor" aria-label="Dados da etiqueta" id="editor"></section>
+
+  <section class="col previa" aria-label="Prévia">
+    <div class="col-head">
+      <h2>Prévia</h2>
+      <div class="seg" role="radiogroup" aria-label="Modo da prévia">
+        <button type="button" data-pv="fita" aria-pressed="true">Na fita</button>
+        <button type="button" data-pv="soltas" aria-pressed="false">Etiquetas</button>
+      </div>
+    </div>
+    <div id="previa" class="pv"></div>
+  </section>
+
+  <section class="folhas" aria-label="Folhas para imprimir">
+    <div class="folhas-head">
+      <div>
+        <h2>Folhas A4 <span class="muted" id="folhas-conta"></span></h2>
+        <p class="muted" id="folhas-resumo"></p>
+      </div>
+      <div class="row gap">
+        <button type="button" class="ghost" id="btn-medidas">Medidas e corte</button>
+        <button type="button" class="primary" id="imprimir-vhs">Imprimir</button>
+      </div>
+    </div>
+    <div id="folhas" class="sheets"></div>
+  </section>
+</main>
+
+<!-- ======================= ENCARTE DE VINIL ======================= -->
+<main id="pane-lp" class="pane" role="tabpanel" aria-labelledby="tab-lp" hidden>
+  <section class="col lp-editor">
+    <h2>Encarte de vinil</h2>
+    <p class="muted">Cole as letras do álbum. Escreva os lados em caixa alta numa linha só (<code>LADO A</code>, <code>SIDE ONE</code>…) e o nome de cada música em caixa alta antes da letra. Para forçar um título, comece a linha com <code>#</code>.</p>
+    <div class="grid3">
+      <label class="fld"><span>Artista</span><input id="lp-artista" autocomplete="off"></label>
+      <label class="fld"><span>Álbum</span><input id="lp-album" autocomplete="off"></label>
+      <label class="fld"><span>Ano</span><input id="lp-ano" inputmode="numeric" autocomplete="off"></label>
+    </div>
+    <label class="fld"><span>Letras</span>
+      <textarea id="lp-texto" spellcheck="false" placeholder="EX:
+LADO A
+OLHAR
+Eu vivo sempre voando..."></textarea>
+    </label>
+    <p class="muted small" id="lp-resumo"></p>
+    <div class="grid3">
+      <label class="fld"><span>Letra</span>
+        <select id="lp-fonte"><option value="serif">Serifada (livro)</option><option value="sans">Sem serifa</option><option value="mono">Máquina de escrever</option></select></label>
+      <label class="fld"><span>Colunas</span>
+        <select id="lp-colunas"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+      <label class="fld"><span>Tamanho</span>
+        <select id="lp-tamanho"><option value="auto">Automático</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option></select></label>
+      <label class="fld"><span>Numeração</span>
+        <select id="lp-num"><option value="lado">A1, A2, B1…</option><option value="seq">1, 2, 3…</option><option value="">Sem números</option></select></label>
+      <label class="fld"><span>Papel</span>
+        <select id="lp-papel"><option value="branco">Branco</option><option value="creme">Creme</option></select></label>
+      <label class="chk"><input type="checkbox" id="lp-porlado" checked> <span>Uma folha por lado</span></label>
+    </div>
+    <div class="row gap">
+      <button type="button" class="ghost small" id="lp-exemplo">Ver exemplo</button>
+      <button type="button" class="ghost small" id="lp-limpar">Limpar</button>
+    </div>
+  </section>
+  <section class="col lp-previa">
+    <div class="folhas-head">
+      <h2>Prévia <span class="muted" id="lp-conta"></span></h2>
+      <button type="button" class="primary" id="imprimir-lp">Imprimir letras (A4 horizontal)</button>
+    </div>
+    <div id="lp-folhas" class="sheets land"></div>
+  </section>
+</main>
+
+<dialog id="dlg" class="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
