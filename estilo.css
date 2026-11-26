@@ -9,6 +9,10 @@
 @font-face { font-family: "Oswald"; src: url("fontes/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Oswald"; src: url("fontes/oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Permanent Marker"; src: url("fontes/permanent-marker-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* Archivo em arquivos fixos (não variável) para o encarte: o PDF e a impressora recebem fontes comuns, mais nítidas */
+@font-face { font-family: "Archivo Texto"; src: url("fontes/archivo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo Texto"; src: url("fontes/archivo-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo Texto"; src: url("fontes/archivo-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("fontes/eb-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("fontes/eb-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("fontes/eb-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -291,25 +295,27 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink2); outline: 
 #lp-texto { min-height: 300px; }
 @media (max-width: 900px) { #pane-lp { grid-template-columns: minmax(0, 1fr); } .lp-editor { position: static; max-height: none; } }
 
-.enc { --pap: #fff; --tx: #1a1a1a; --tx2: #6a665c; --ac: #8c2f25; font-family: "EB Garamond", Georgia, serif; background: var(--pap); color: var(--tx); padding: 12mm 13mm 11mm; display: flex; flex-direction: column; gap: 4mm; }
-.enc.creme { --pap: #f6efdf; }
-.enc.f-sans { font-family: "Archivo", sans-serif; }
+.enc { --pap: #fff; --tx: #000; --tx2: #000; --ac: #000; font-family: "EB Garamond", Georgia, serif; background: #fff; color: #000; padding: 11mm 12mm; display: flex; flex-direction: column; }
+.enc.f-sans { font-family: "Archivo Texto", Arial, sans-serif; }
 .enc.f-mono { font-family: "Courier Prime", monospace; }
-.enc .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; border-bottom: .35mm solid var(--tx); padding-bottom: 2.4mm; flex: none; }
-.enc .lado { font: 700 21pt/1 "Oswald", "Archivo", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-.enc .lado small { font-size: .5em; letter-spacing: .1em; color: var(--tx2); margin-left: 2mm; font-weight: 500; }
-.enc .disco { font: 500 8.5pt/1.25 "Archivo", sans-serif; text-align: right; letter-spacing: .1em; text-transform: uppercase; color: var(--tx2); }
-.enc .disco b { color: var(--tx); font-weight: 800; }
-.enc .area { flex: 1; min-height: 0; column-fill: auto; column-gap: 8mm; column-rule: .15mm solid rgba(0,0,0,.18); overflow: hidden; font-size: 10pt; line-height: 1.28; }
-.enc .musica { margin: 0 0 .9em; }
-.enc .nome { font-weight: 600; font-size: 1.08em; letter-spacing: .05em; text-transform: uppercase; color: var(--ac); break-after: avoid; margin-bottom: .1em; }
-.enc .nome .n { font-family: "Courier Prime", monospace; font-weight: 700; color: var(--tx2); margin-right: .5em; font-size: .86em; letter-spacing: 0; }
-.enc .cred { font-style: italic; font-size: .82em; color: var(--tx2); margin-bottom: .35em; break-after: avoid; }
+.enc .area { flex: 1; min-height: 0; column-fill: auto; column-gap: 9mm; column-rule: .2mm solid #000; overflow: hidden; font-size: 10pt; line-height: 1.28; }
+.enc .nome { display: flex; align-items: baseline; gap: .45em; font-family: "Archivo Texto", Arial, sans-serif; font-weight: 800; font-size: 1.24em; line-height: 1.12; letter-spacing: .035em; text-transform: uppercase; color: var(--ac); break-after: avoid; margin-bottom: .45em; }
+.enc.f-mono .nome { font-family: "Courier Prime", monospace; font-stretch: normal; letter-spacing: 0; }
+.enc .nome .n { flex: none; font: 700 .8em/1 "Courier Prime", monospace; letter-spacing: 0; }
+.enc .nome .t { min-width: 0; }
+.enc .cred { font-style: italic; font-size: .82em; color: var(--tx2); margin: -.2em 0 .45em; break-after: avoid; }
 .enc.f-mono .cred, .enc.f-sans .cred { font-style: normal; }
 .enc .estrofe { margin: 0 0 .62em; break-inside: avoid; white-space: pre-wrap; }
+.enc .estrofe.obs { font-style: italic; }
 .enc .estrofe-1 { break-inside: avoid; }
-.enc .estrofe-1 > .estrofe:last-child { margin-bottom: .62em; }
-.enc .rod { flex: none; font: 500 6.5pt "Archivo", sans-serif; color: var(--tx2); letter-spacing: .1em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.enc .fim-faixa, .enc .estrofe-1.fim-faixa > .estrofe:last-child { margin-bottom: 0; }
+.enc .fim-faixa { padding-bottom: 1.35em; }
+/* nome das faixas: com linha (padrão), em tarja colorida ou discreto */
+.enc.s-linha .inicio-faixa { border-top: .5mm solid var(--ac); padding-top: .5em; }
+.enc.s-faixa .nome { background: #000; color: #fff; padding: .3em .5em .26em; border-radius: .5mm; }
+.enc.s-faixa .nome .n { color: #fff; }
+.enc.s-simples .nome { font-size: 1.08em; font-weight: 800; margin-bottom: .2em; }
+.enc.s-simples .fim-faixa { padding-bottom: .9em; }
 
 /* ---------- avisos e diálogo ---------- */
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #f2efe6; color: #151515; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.5); z-index: 60; max-width: min(92vw, 560px); }

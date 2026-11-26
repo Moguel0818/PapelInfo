@@ -85,11 +85,6 @@
   <section class="col lp-editor">
     <h2>Encarte de vinil</h2>
     <p class="muted">Cole as letras do álbum. Escreva os lados em caixa alta numa linha só (<code>LADO A</code>, <code>SIDE ONE</code>…) e o nome de cada música em caixa alta antes da letra. Para forçar um título, comece a linha com <code>#</code>.</p>
-    <div class="grid3">
-      <label class="fld"><span>Artista</span><input id="lp-artista" autocomplete="off"></label>
-      <label class="fld"><span>Álbum</span><input id="lp-album" autocomplete="off"></label>
-      <label class="fld"><span>Ano</span><input id="lp-ano" inputmode="numeric" autocomplete="off"></label>
-    </div>
     <label class="fld"><span>Letras</span>
       <textarea id="lp-texto" spellcheck="false" placeholder="EX:
 LADO A
@@ -99,16 +94,16 @@ Eu vivo sempre voando..."></textarea>
     <p class="muted small" id="lp-resumo"></p>
     <div class="grid3">
       <label class="fld"><span>Letra</span>
-        <select id="lp-fonte"><option value="serif">Serifada (livro)</option><option value="sans">Sem serifa</option><option value="mono">Máquina de escrever</option></select></label>
+        <select id="lp-fonte"><option value="sans">Sem serifa (mais nítida)</option><option value="serif">Serifada (livro)</option><option value="mono">Máquina de escrever</option></select></label>
       <label class="fld"><span>Colunas</span>
         <select id="lp-colunas"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
       <label class="fld"><span>Tamanho</span>
         <select id="lp-tamanho"><option value="auto">Automático</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option></select></label>
       <label class="fld"><span>Numeração</span>
-        <select id="lp-num"><option value="lado">A1, A2, B1…</option><option value="seq">1, 2, 3…</option><option value="">Sem números</option></select></label>
-      <label class="fld"><span>Papel</span>
-        <select id="lp-papel"><option value="branco">Branco</option><option value="creme">Creme</option></select></label>
-      <label class="chk"><input type="checkbox" id="lp-porlado" checked> <span>Uma folha por lado</span></label>
+        <select id="lp-num"><option value="">Sem números</option><option value="seq">1, 2, 3…</option><option value="lado">A1, A2, B1…</option></select></label>
+      <label class="fld"><span>Nome das faixas</span>
+        <select id="lp-estilo"><option value="linha">Com linha em cima</option><option value="faixa">Em tarja preta</option><option value="simples">Discreto</option></select></label>
+      <label class="chk"><input type="checkbox" id="lp-porlado" checked> <span>Cada lado (LADO A, LADO B) numa folha</span></label>
     </div>
     <div class="row gap">
       <button type="button" class="ghost small" id="lp-exemplo">Ver exemplo</button>

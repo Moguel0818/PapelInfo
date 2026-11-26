@@ -69,7 +69,13 @@ Cole as letras do álbum:
 - para forçar um título, comece a linha com `#`;
 - linhas como `Composição: …` saem em itálico, abaixo do título.
 
-O site monta uma folha A4 horizontal por lado, em colunas. A letra diminui sozinha até caber; se mesmo assim não couber, continua na folha seguinte. Dá para escolher a fonte (serifada, sem serifa ou máquina de escrever), o número de colunas, a numeração (A1, A2… ou 1, 2…) e papel branco ou creme.
+A folha leva **só as letras e os nomes das faixas**, sem cabeçalho nem rodapé, pensada para impressão em **preto e branco**: texto preto puro, fontes comuns embutidas no PDF (saem nítidas em qualquer impressora) e entrelinha sempre igual.
+
+- **Separação das faixas:** cada faixa começa com o nome em negrito, em caixa alta, separada da anterior. O nome pode vir com uma linha em cima (padrão), numa tarja preta ou discreto.
+- **Notas entre parênteses:** linhas como `(Instrumental)` saem em itálico.
+- **Lados:** os lados (`LADO A`, `LADO B`) não são impressos; servem só para pôr cada lado numa folha, se você quiser.
+- **Tamanho e páginas:** as letras seguem de uma coluna para a outra numa folha A4 horizontal. A letra diminui sozinha até caber; se mesmo assim não couber, o resto continua na folha seguinte.
+- **Opções:** fonte (sem serifa, serifada ou máquina de escrever), número de colunas, tamanho da letra e numeração das faixas (nenhuma, 1, 2… ou A1, A2…).
 
 ![Tela do encarte](docs/tela-encarte.png)
 

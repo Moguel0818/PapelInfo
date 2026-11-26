@@ -63,7 +63,7 @@ function dataParcial(p) {
 }
 function dataBR(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; }
 function esperarFontes() {
-  const f = ['12px "Archivo"', 'bold 12px "Courier Prime"', '12px "Courier Prime"', '500 12px "Oswald"', '700 12px "Oswald"', '12px "Permanent Marker"', '12px "EB Garamond"', 'italic 12px "EB Garamond"', '600 12px "EB Garamond"'];
+  const f = ['12px "Archivo"', 'bold 12px "Courier Prime"', '12px "Courier Prime"', '500 12px "Oswald"', '700 12px "Oswald"', '12px "Permanent Marker"', '12px "EB Garamond"', 'italic 12px "EB Garamond"', '600 12px "EB Garamond"', '12px "Archivo Texto"', 'italic 12px "Archivo Texto"', '800 12px "Archivo Texto"'];
   return Promise.all(f.map(x => document.fonts.load(x).catch(() => null))).then(() => document.fonts.ready);
 }
 
@@ -874,7 +874,7 @@ function lerLetras(texto) {
     const mLado = RE_LADO.exec(l);
     if (mLado) { novoLado((/^SIDE/i.test(l) ? 'Side ' : 'Lado ') + mLado[1].toLocaleUpperCase('pt-BR')); branco = true; continue; }
     const forcado = /^#\s*(.+)$/.exec(l);
-    if (forcado || (ehCaixaAlta(l) && l.length <= 80 && (branco || !estrofe))) {
+    if (forcado || (ehCaixaAlta(l) && !EH_NOTA(l) && l.length <= 80 && (branco || !estrofe))) {
       novaMusica((forcado ? forcado[1] : l).replace(/^\d+\s*[.)-]\s*/, '').trim());
       branco = false; continue;
     }
@@ -896,30 +896,31 @@ function numeroMusica(lp, li, mi, seq) {
   const letra = /^[1-8]$/.test(m[1]) ? 'ABCDEFGH'[+m[1] - 1] : (LADO_LETRA[m[1].toUpperCase()] || m[1].toUpperCase());
   return letra + (mi + 1);
 }
-const LP_PADRAO = { artista: '', album: '', ano: '', texto: '', fonte: 'serif', colunas: '3', tamanho: 'auto', num: 'lado', papel: 'branco', porLado: true };
+const LP_PADRAO = { texto: '', fonte: 'sans', colunas: '3', tamanho: 'auto', num: '', porLado: true, estilo: 'linha' };
 let LP = Object.assign({}, LP_PADRAO, store.get('lp', {}));
+const EH_NOTA = l => /^\(.*\)$/.test(l.trim()); // "(Instrumental)", "(bis)"…
 function blocosMusica(m, numero) {
-  const bl = [];
   const cab = [];
-  if (m.nome) cab.push(h('div', { class: 'nome' }, numero ? h('span', { class: 'n' }, numero) : null, m.nome));
+  if (m.nome) cab.push(h('div', { class: 'nome' }, numero ? h('span', { class: 'n' }, numero) : null, h('span', { class: 't' }, m.nome)));
   for (const c of m.cred) cab.push(h('div', { class: 'cred' }, c));
-  const ests = m.estrofes.map(e => h('div', { class: 'estrofe' }, e.join('\n')));
-  // título e primeira estrofe juntos, para o título nunca ficar sozinho no pé da coluna
-  const primeiro = h('div', { class: 'estrofe-1' }, cab, ests.shift() || null);
-  bl.push(primeiro, ...ests);
-  const fim = bl[bl.length - 1];
-  fim.style.marginBottom = '1.1em';
+  const ests = m.estrofes.map(e => h('div', { class: e.every(EH_NOTA) ? 'estrofe obs' : 'estrofe' }, e.join('\n')));
+  // cada faixa começa com o nome em destaque; o nome e a primeira estrofe ficam juntos,
+  // para o nome nunca ficar sozinho no pé da coluna
+  const bl = [h('div', { class: 'estrofe-1 inicio-faixa' }, cab, ests.shift() || null), ...ests];
+  bl[bl.length - 1].classList.add('fim-faixa');
   return bl;
 }
-function paginaEncarte(titulo, sub, n, total) {
-  const pg = h('div', { class: `sheet land enc f-${LP.fonte}${LP.papel === 'creme' ? ' creme' : ''}` });
-  const disco = [LP.album.trim() ? h('b', null, LP.album.trim()) : null, LP.artista.trim() ? (LP.album.trim() ? ' · ' : '') + LP.artista.trim() : null, LP.ano.trim() ? ` · ${LP.ano.trim()}` : null];
+// a folha leva só as letras: nada de cabeçalho nem rodapé
+function paginaEncarte() {
+  const pg = h('div', { class: `sheet land enc f-${LP.fonte} s-${LP.estilo}` });
   const area = h('div', { class: 'area', style: { columnCount: LP.colunas } });
-  pg.append(
-    h('div', { class: 'cab' }, h('div', { class: 'lado' }, titulo || 'Letras', sub ? h('small', null, sub) : null), h('div', { class: 'disco' }, disco)),
-    area,
-    h('div', { class: 'rod' }, h('span', null, [LP.artista.trim(), LP.album.trim()].filter(Boolean).join(' — ')), h('span', null, total > 1 ? `${n}/${total}` : '')));
+  pg.append(area);
   return [pg, area];
+}
+// entrelinha em px inteiros: todas as linhas ficam com o mesmo espaço na impressão
+function tamLetra(area, pt) {
+  area.style.fontSize = pt + 'pt';
+  area.style.lineHeight = Math.round(pt * 96 / 72 * 1.3) + 'px';
 }
 function estoura(area) { return area.scrollWidth > area.clientWidth + 1 || area.scrollHeight > area.clientHeight + 1; }
 function renderEncarte() {
@@ -937,7 +938,6 @@ function renderEncarte() {
   const grupos = [];
   lados.forEach((l, li) => {
     const blocos = [];
-    if (!LP.porLado && l.nome && lados.length > 1) blocos.push(h('div', { class: 'nome', style: { fontSize: '1.3em', color: 'inherit', margin: '0 0 .4em' } }, l.nome));
     l.musicas.forEach((m, mi) => { seq++; blocos.push(...blocosMusica(m, numeroMusica(LP, li, mi, seq))); });
     if (LP.porLado || !grupos.length) grupos.push({ titulo: LP.porLado ? (l.nome || 'Letras') : 'Letras', blocos });
     else grupos[0].blocos.push(...blocos);
@@ -948,20 +948,20 @@ function renderEncarte() {
   const paginas = [];
   for (const g of grupos) {
     let pt = LP.tamanho === 'auto' ? 13 : +LP.tamanho;
-    const [pg, area] = paginaEncarte(g.titulo, '', 1, 1);
+    const [pg, area] = paginaEncarte();
     teste.replaceChildren(pg);
     area.append(...g.blocos);
     if (LP.tamanho === 'auto') {
       const min = LP.porLado ? 6.5 : 8.5;
-      area.style.fontSize = pt + 'pt';
-      while (estoura(area) && pt > min) { pt = Math.round((pt - 0.25) * 100) / 100; area.style.fontSize = pt + 'pt'; }
+      tamLetra(area, pt);
+      while (estoura(area) && pt > min) { pt = Math.round((pt - 0.25) * 100) / 100; tamLetra(area, pt); }
     }
     // o que não coube vai para a página seguinte
     let pend = g.blocos.slice();
     let k = 0;
     while (pend.length && k < 40) {
-      const [p2, a2] = paginaEncarte(g.titulo, k ? '(continuação)' : '', 0, 0);
-      a2.style.fontSize = pt + 'pt';
+      const [p2, a2] = paginaEncarte();
+      tamLetra(a2, pt);
       teste.replaceChildren(p2);
       let usados = 0;
       for (const bl of pend) {
@@ -977,8 +977,8 @@ function renderEncarte() {
   teste.remove();
   const larg = Math.min(560, Math.max(300, (box.clientWidth - 22) / (paginas.length > 1 && box.clientWidth > 1000 ? 2 : 1)));
   paginas.forEach((p, i) => {
-    const [pg, area] = paginaEncarte(p.titulo, p.cont ? '(continuação)' : '', i + 1, paginas.length);
-    area.style.fontSize = p.pt + 'pt';
+    const [pg, area] = paginaEncarte();
+    tamLetra(area, p.pt);
     area.append(...p.blocos);
     box.append(embrulhar(pg, larg, `Folha ${i + 1} · letra ${String(p.pt).replace('.', ',')} pt`));
   });
@@ -1024,18 +1024,19 @@ function initEncarte() {
     if (el.type === 'checkbox') el.checked = !!LP[key]; else el.value = LP[key];
     el.addEventListener(ev, () => { LP[key] = el.type === 'checkbox' ? el.checked : get(el); repintarLP(); });
   };
-  liga('lp-artista', 'artista'); liga('lp-album', 'album'); liga('lp-ano', 'ano'); liga('lp-texto', 'texto');
+  liga('lp-texto', 'texto');
   liga('lp-fonte', 'fonte', 'change'); liga('lp-colunas', 'colunas', 'change'); liga('lp-tamanho', 'tamanho', 'change');
-  liga('lp-num', 'num', 'change'); liga('lp-papel', 'papel', 'change'); liga('lp-porlado', 'porLado', 'change');
+  liga('lp-num', 'num', 'change'); liga('lp-porlado', 'porLado', 'change');
+  liga('lp-estilo', 'estilo', 'change');
   $('#lp-exemplo').onclick = () => {
-    LP.texto = LP_EXEMPLO; LP.artista = 'Banda Exemplo'; LP.album = 'Disco de Teste'; LP.ano = '1987';
-    $('#lp-texto').value = LP.texto; $('#lp-artista').value = LP.artista; $('#lp-album').value = LP.album; $('#lp-ano').value = LP.ano;
+    LP.texto = LP_EXEMPLO;
+    $('#lp-texto').value = LP.texto;
     repintarLP();
   };
   $('#lp-limpar').onclick = async () => {
-    if (LP.texto.trim() && !(await confirmar('Limpar o encarte?', 'As letras e os dados do disco saem desta tela.', 'Limpar', 'Cancelar'))) return;
-    Object.assign(LP, { texto: '', artista: '', album: '', ano: '' });
-    ['lp-texto', 'lp-artista', 'lp-album', 'lp-ano'].forEach(id => { $('#' + id).value = ''; });
+    if (LP.texto.trim() && !(await confirmar('Limpar o encarte?', 'As letras saem desta tela.', 'Limpar', 'Cancelar'))) return;
+    LP.texto = '';
+    $('#lp-texto').value = '';
     repintarLP();
   };
   $('#imprimir-lp').onclick = () => imprimir('horizontal');
